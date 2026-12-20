@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RC Print &amp; PDF | Digital Corner</title>
+  <meta name="description" content="Request RC Print &amp; PDF from Digital Corner. Fixed ₹120 UPI payment, 10 minutes to 1 hour delivery, and direct WhatsApp support on 8811008135.">
+  <link rel="canonical" href="https://digitalcorner.pixara.in/rc-print-pdf.html">
+  <meta name="theme-color" content="#0e3b2e">
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('dc-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=DM+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/favicon.png">
+  <link rel="stylesheet" href="assets/style.css">
+
+  <style>
+    .rc-main { padding: clamp(2rem, 5vw, 3.6rem) 0 clamp(3.5rem, 7vw, 5.5rem); }
+    .rc-trust-strip {
+      display: flex; flex-wrap: wrap; gap: .6rem 1.4rem;
+      padding: .9rem 1.2rem; border-radius: var(--radius);
+      background: var(--card); border: 1px solid var(--line);
+      margin-bottom: 1.8rem; font-size: .92rem; font-weight: 600;
+    }
+    .rc-trust-strip span { display: inline-flex; align-items: center; gap: .45rem; }
+    .rc-trust-strip i { color: var(--red); }
+
+    .rc-layout { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(1.6rem, 4vw, 3rem); align-items: start; }
+    .rc-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1.4rem, 3vw, 2.2rem); }
+    .rc-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 1.4rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+    .rc-card-head h2 { font-size: 1.45rem; font-weight: 800; }
+    .rc-badge {
+      font-family: 'DM Mono', monospace; font-size: .82rem; font-weight: 500;
+      padding: .35rem .7rem; border-radius: 999px; background: var(--tile); color: var(--red); white-space: nowrap;
+    }
+
+    .rc-field { display: grid; gap: .4rem; margin-bottom: 1.15rem; }
+    .rc-field label { font-weight: 700; font-size: .93rem; }
+    .rc-field input {
+      width: 100%; padding: .92rem 1rem; font: inherit; font-size: 1rem; color: var(--ink);
+      background: var(--paper); border: 1.5px solid var(--line); border-radius: 12px;
+    }
+    .rc-field input.plate { font-family: 'DM Mono', monospace; text-transform: uppercase; letter-spacing: .08em; }
+    .rc-field input:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 4px color-mix(in srgb, var(--red) 16%, transparent); }
+    .rc-hint { font-size: .83rem; color: var(--muted); }
+    .rc-error { font-size: .85rem; color: var(--red); font-weight: 600; }
+
+    .rc-summary {
+      padding: 1rem 1.15rem; border-radius: 12px; background: var(--paper); border: 1px solid var(--line);
+      margin-bottom: 1.25rem; display: grid; gap: .55rem;
+    }
+    .rc-summary-row { display: flex; justify-content: space-between; align-items: center; font-size: .95rem; }
+    .rc-price { font-family: 'DM Mono', monospace; font-size: 1.35rem; font-weight: 700; color: var(--tea); }
+    [data-theme="dark"] .rc-price { color: var(--gold); }
+
+    .rc-pay-panel {
+      margin-top: 1.4rem; padding: 1.25rem; border-radius: 14px;
+      background: var(--paper); border: 1.5px solid var(--tea);
+    }
+    [data-theme="dark"] .rc-pay-panel { border-color: var(--gold); }
+    .rc-pay-top { display: flex; justify-content: space-between; align-items: center; gap: .8rem; margin-bottom: .9rem; }
+    .rc-order-pill { font-family: 'DM Mono', monospace; font-size: .86rem; font-weight: 700; padding: .28rem .65rem; border-radius: 8px; background: var(--card); border: 1px solid var(--line); }
+
+    .rc-qr-box {
+      display: grid; grid-template-columns: auto 1fr; gap: 1.1rem; align-items: center;
+      background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1rem; margin-bottom: 1rem;
+    }
+    .rc-qr-canvas-wrap {
+      width: 148px; height: 148px; border-radius: 10px; background: #fff; padding: 8px;
+      display: grid; place-items: center; border: 1px solid var(--line);
+    }
+    .rc-qr-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .65rem; }
+    .rc-copy-btn {
+      font: inherit; font-size: .82rem; font-weight: 700; padding: .42rem .78rem; border-radius: 8px;
+      border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer;
+      display: inline-flex; align-items: center; gap: .38rem;
+    }
+    .rc-copy-btn:hover { border-color: var(--red); }
+
+    .rc-actions { display: grid; gap: .7rem; }
+    .rc-wa-btn { background: #1fa855; color: #fff; }
+    .rc-wa-btn:hover { background: #188c46; }
+
+    .rc-side { display: grid; gap: 1.1rem; }
+    .rc-help-box {
+      background: var(--tea); color: #f2f5f0; border-radius: var(--radius); padding: 1.4rem;
+    }
+    .rc-help-box h3 { color: var(--gold); font-size: 1.2rem; margin-bottom: .45rem; }
+    .rc-help-box p { color: #d3e0d8; font-size: .94rem; margin-bottom: 1rem; }
+    .rc-steps { list-style: none; display: grid; gap: .7rem; margin-top: .75rem; }
+    .rc-steps li { display: flex; gap: .6rem; align-items: flex-start; font-size: .94rem; }
+    .rc-steps i { color: var(--red); margin-top: .28rem; }
+
+    @media (max-width: 900px) { .rc-layout { grid-template-columns: 1fr; } }
+    @media (max-width: 560px) { .rc-qr-box { grid-template-columns: 1fr; justify-items: center; text-align: center; } .rc-qr-actions { justify-content: center; } }
+  </style>
+</head>
+<body data-lang="en" data-root="">
+  <div id="site-header"></div>
+
+  <main class="rc-main">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        <a href="vehicle.html">Vehicle / Vahan Services</a>
+        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        <span>RC Print &amp; PDF</span>
+      </nav>
+
+      <div class="page-hero" style="padding-top:0;">
+        <h1>RC Print &amp; PDF</h1>
+        <p class="hero-lead">Enter your vehicle number and WhatsApp number, pay the fixed ₹120 UPI fee, and share your payment reference so we can send your RC PDF directly.</p>
+      </div>
+
+      <div class="rc-trust-strip" aria-label="Service assurances">
+        <span><i class="fa-solid fa-indian-rupee-sign" aria-hidden="true"></i> Fixed fee: ₹120</span>
+        <span><i class="fa-solid fa-clock" aria-hidden="true"></i> Time: 10 Minutes to 1 Hour</span>
+        <span><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Delivered on WhatsApp: 8811008135</span>
+        <span><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Verified manual processing</span>
+      </div>
+
+      <div class="rc-layout">
+        <section class="rc-card" aria-label="RC request and UPI payment">
+          <div class="rc-card-head">
+            <div>
+              <h2>Start your RC request</h2>
+              <p class="rc-hint">Your Order ID links your UPI payment to your vehicle number.</p>
+            </div>
+            <span class="rc-badge">₹120 FIXED</span>
+          </div>
+
+          <form id="rcForm" novalidate>
+            <div class="rc-field">
+              <label for="vehicleNo">Vehicle Number</label>
+              <input class="plate" id="vehicleNo" name="vehicleNo" type="text" placeholder="e.g. AS01AB1234" autocomplete="off" required>
+              <span class="rc-hint">Enter the registration number without spaces.</span>
+              <span class="rc-error" id="vehicleError" hidden></span>
+            </div>
+
+            <div class="rc-field">
+              <label for="whatsappNo">WhatsApp Number</label>
+              <input id="whatsappNo" name="whatsappNo" type="tel" inputmode="numeric" maxlength="15" placeholder="10-digit WhatsApp number" required>
+              <span class="rc-hint">We will send the RC PDF to this WhatsApp number.</span>
+              <span class="rc-error" id="waError" hidden></span>
+            </div>
+
+            <div class="rc-summary">
+              <div class="rc-summary-row">
+                <span>Service</span>
+                <strong>RC Print &amp; PDF</strong>
+              </div>
+              <div class="rc-summary-row">
+                <span>Estimated Time</span>
+                <strong>10 Minutes to 1 Hour</strong>
+              </div>
+              <div class="rc-summary-row">
+                <span>Total Payable</span>
+                <span class="rc-price">₹120.00</span>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-red" id="payBtn" style="width:100%;">
+              <i class="fa-solid fa-qrcode" aria-hidden="true"></i>
+              <span>Pay to Generate RC</span>
+            </button>
+          </form>
+
+          <div class="rc-pay-panel" id="payPanel" hidden aria-live="polite">
+            <div class="rc-pay-top">
+              <div>
+                <strong>Scan or Pay ₹120 via UPI</strong>
+                <div class="rc-hint">Keep the Order ID in your WhatsApp confirmation.</div>
+              </div>
+              <span class="rc-order-pill" id="orderIdDisplay">RC-000000</span>
+            </div>
+
+            <div class="rc-qr-box">
+              <div class="rc-qr-canvas-wrap" id="qrContainer" aria-label="UPI QR Code"></div>
+              <div>
+                <div class="rc-hint">Payee: <strong>Digital Corner</strong></div>
+                <div class="rc-hint">Amount: <strong>₹120.00</strong></div>
+                <div class="rc-qr-actions">
+                  <button type="button" class="rc-copy-btn" id="saveQrBtn">
+                    <i class="fa-solid fa-download" aria-hidden="true"></i>
+                    <span>Save QR</span>
+                  </button>
+                  <button type="button" class="rc-copy-btn" id="copyOrderBtn">Copy Order ID</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="rc-actions">
+              <a class="btn btn-red" id="upiAppLink" href="#">
+                <i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i>
+                <span>Open UPI App (₹120)</span>
+              </a>
+              <a class="btn rc-wa-btn" id="waProofLink" href="https://wa.me/918811008135" target="_blank" rel="noopener">
+                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                <span>Send UTR / Screenshot on WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <aside class="rc-side">
+          <div class="rc-help-box">
+            <h3>Feel lost or have a question?</h3>
+            <p>Message us directly on WhatsApp before or after paying if you want to check availability for your vehicle.</p>
+            <a class="btn rc-wa-btn" href="https://wa.me/918811008135?text=Hi%20Digital%20Corner%2C%20I%20have%20a%20question%20about%20RC%20Print%20%26%20PDF." target="_blank" rel="noopener">
+              <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+              <span>WhatsApp 8811008135</span>
+            </a>
+          </div>
+
+          <div class="docs">
+            <h3>How your RC is matched &amp; delivered</h3>
+            <ul class="rc-steps">
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span><strong>1. Lock your Order ID:</strong> Submitting your vehicle and WhatsApp number creates a unique reference (<code>RC-XXXXXX</code>) and pre-fills the UPI note.</span></li>
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span><strong>2. Pay ₹120:</strong> On mobile, tap <em>Open UPI App</em>; on desktop, scan the QR code or tap <em>Save QR</em> with GPay, PhonePe, Paytm, or BharatPe.</span></li>
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span><strong>3. Confirm &amp; receive (10 Min – 1 Hr):</strong> Tap <em>Send UTR / Screenshot on WhatsApp</em> so we match your credit and deliver your RC PDF.</span></li>
+            </ul>
+            <p class="doc-note">If a record is unavailable or cannot be fetched, contact 8811008135 with your Order ID for resolution.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/site.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <script>
+    (function () {
+      var UPI_ID = 'BHARATPE.9E0H0H1N5L252586@unitype';
+      var PAYEE_NAME = 'Digital Corner';
+      var AMOUNT = '120.00';
+      var WA_TARGET = '918811008135';
+
+      var form = document.getElementById('rcForm');
+      var vehicleInput = document.getElementById('vehicleNo');
+      var waInput = document.getElementById('whatsappNo');
+      var vehicleError = document.getElementById('vehicleError');
+      var waError = document.getElementById('waError');
+
+      var payPanel = document.getElementById('payPanel');
+      var orderIdDisplay = document.getElementById('orderIdDisplay');
+      var qrContainer = document.getElementById('qrContainer');
+      var upiAppLink = document.getElementById('upiAppLink');
+      var waProofLink = document.getElementById('waProofLink');
+      var saveQrBtn = document.getElementById('saveQrBtn');
+      var copyOrderBtn = document.getElementById('copyOrderBtn');
+
+      var currentOrderId = '';
+
+      vehicleInput.addEventListener('input', function () {
+        this.value = this.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+        vehicleError.hidden = true;
+      });
+      waInput.addEventListener('input', function () {
+        this.value = this.value.replace(/\D/g, '');
+        waError.hidden = true;
+      });
+
+      function generateOrderId() {
+        var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        var code = 'RC-';
+        for (var i = 0; i < 6; i++) {
+          code += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+        return code;
+      }
+
+      function buildUpiUri(orderId) {
+        return 'upi://pay' +
+          '?pa=' + encodeURIComponent(UPI_ID) +
+          '&pn=' + encodeURIComponent(PAYEE_NAME) +
+          '&am=' + encodeURIComponent(AMOUNT) +
+          '&cu=INR' +
+          '&tn=' + encodeURIComponent('Order ' + orderId);
+      }
+
+      function renderQr(uri) {
+        qrContainer.innerHTML = '';
+        if (window.QRCode) {
+          new window.QRCode(qrContainer, {
+            text: uri,
+            width: 130,
+            height: 130,
+            correctLevel: window.QRCode.CorrectLevel.M
+          });
+        } else {
+          qrContainer.innerHTML = '<a class="btn btn-line btn-sm" href="' + uri + '">Open QR Link</a>';
+        }
+      }
+
+      function copyText(text, btn, label) {
+        if (!navigator.clipboard || !navigator.clipboard.writeText) return;
+        navigator.clipboard.writeText(text).then(function () {
+          btn.textContent = 'Copied';
+          setTimeout(function () { btn.textContent = label; }, 1600);
+        }).catch(function () {});
+      }
+
+      function downloadBrandedQr() {
+        if (!currentOrderId) return;
+
+        var srcCanvas = qrContainer.querySelector('canvas');
+        var srcImg = qrContainer.querySelector('img');
+
+        function drawFromSource(sourceEl) {
+          var width = 380;
+          var headerH = 64;
+          var qrSize = 316;
+          var bottomPad = 20;
+          var height = headerH + qrSize + bottomPad;
+
+          var out = document.createElement('canvas');
+          out.width = width;
+          out.height = height;
+          var ctx = out.getContext('2d');
+
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, width, height);
+
+          ctx.fillStyle = '#0e3b2e';
+          ctx.font = '800 28px "Bricolage Grotesque", "Instrument Sans", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('Digital Corner', width / 2, 34);
+
+          var qrX = Math.round((width - qrSize) / 2);
+          ctx.drawImage(sourceEl, qrX, headerH, qrSize, qrSize);
+
+          out.toBlob(function (blob) {
+            if (!blob) return;
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = 'Digital-Corner-' + currentOrderId + '-QR.png';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+          }, 'image/png');
+        }
+
+        if (srcCanvas) {
+          drawFromSource(srcCanvas);
+        } else if (srcImg && srcImg.complete) {
+          drawFromSource(srcImg);
+        }
+      }
+
+      saveQrBtn.addEventListener('click', downloadBrandedQr);
+      copyOrderBtn.addEventListener('click', function () {
+        if (currentOrderId) copyText(currentOrderId, copyOrderBtn, 'Copy Order ID');
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var vehicle = vehicleInput.value.trim();
+        var wa = waInput.value.trim();
+        var valid = true;
+
+        if (vehicle.length < 6) {
+          vehicleError.textContent = 'Please enter a valid vehicle registration number.';
+          vehicleError.hidden = false;
+          vehicleInput.focus();
+          valid = false;
+        }
+        if (wa.length < 10) {
+          waError.textContent = 'Please enter a valid 10-digit WhatsApp number.';
+          waError.hidden = false;
+          if (valid) waInput.focus();
+          valid = false;
+        }
+        if (!valid) return;
+
+        currentOrderId = generateOrderId();
+        var upiUri = buildUpiUri(currentOrderId);
+
+        orderIdDisplay.textContent = currentOrderId;
+        upiAppLink.href = upiUri;
+        renderQr(upiUri);
+
+        var waMsg =
+          'Hi Digital Corner, I have initiated ₹120 for RC Print & PDF.\n' +
+          'Order ID: ' + currentOrderId + '\n' +
+          'Vehicle No: ' + vehicle + '\n' +
+          'My WhatsApp: ' + wa + '\n' +
+          'UTR / Ref No: ';
+        waProofLink.href = 'https://wa.me/' + WA_TARGET + '?text=' + encodeURIComponent(waMsg);
+
+        payPanel.hidden = false;
+        payPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+    })();
+  </script>
+</body>
+</html>
